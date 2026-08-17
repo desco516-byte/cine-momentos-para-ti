@@ -1,0 +1,207 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Sistema de diseño — experiencia cinematográfica privada.
+ * Paleta: negro fílmico, marfil cálido, oro apagado.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-line-soft: var(--line-soft);
+  --color-gold: var(--gold);
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+}
+
+:root {
+  --radius: 0.25rem;
+  --background: oklch(0.06 0.004 260);
+  --foreground: oklch(0.955 0.008 85);
+  --card: oklch(0.09 0.005 260);
+  --card-foreground: oklch(0.955 0.008 85);
+  --popover: oklch(0.09 0.005 260);
+  --popover-foreground: oklch(0.955 0.008 85);
+  --primary: oklch(0.955 0.008 85);
+  --primary-foreground: oklch(0.06 0.004 260);
+  --secondary: oklch(0.16 0.006 260);
+  --secondary-foreground: oklch(0.955 0.008 85);
+  --muted: oklch(0.16 0.006 260);
+  --muted-foreground: oklch(0.66 0.01 85);
+  --accent: oklch(0.78 0.06 78);
+  --accent-foreground: oklch(0.06 0.004 260);
+  --destructive: oklch(0.55 0.19 25);
+  --destructive-foreground: oklch(0.97 0.005 85);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.78 0.06 78 / 45%);
+  --line-soft: oklch(1 0 0 / 22%);
+  --gold: oklch(0.82 0.07 80);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background-color: #000;
+    color: var(--color-foreground);
+    overflow-x: hidden;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+/* ── Movimiento cinematográfico ─────────────────────────── */
+
+@keyframes ken-in {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(0, -1.2%, 0);
+  }
+}
+
+@keyframes ken-out {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes crossfade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-slow {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.06) translate3d(-1%, 0, 0);
+  }
+  to {
+    transform: scale(1.16) translate3d(1%, -1.5%, 0);
+  }
+}
+
+.ken-in {
+  animation: ken-in linear forwards;
+  will-change: transform;
+}
+
+.ken-out {
+  animation: ken-out linear forwards;
+  will-change: transform;
+}
+
+.drift {
+  animation: drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.crossfade {
+  background: #000;
+  animation: crossfade 1500ms ease-out forwards;
+}
+
+.fade-slow {
+  animation: fade-slow 2000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.breathe {
+  animation: breathe 2600ms ease-in-out infinite;
+}
+
+.vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 42%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+.grain {
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ken-in,
+  .ken-out,
+  .drift {
+    animation: none !important;
+  }
+}
